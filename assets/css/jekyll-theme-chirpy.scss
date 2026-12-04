@@ -1,0 +1,15 @@
+---
+---
+
+@import 'main';
+
+@media (max-width: 849px) {
+  .content .table-wrapper > table {
+    th,
+    td {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding-inline: 0.5rem;
+    }
+  }
+}
