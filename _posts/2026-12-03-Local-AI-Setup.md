@@ -32,8 +32,8 @@ These were the best prices I found while shopping for this build, rounded to the
 ### The finished setup
 
 - **System.** Ubuntu 26.04 Desktop on an Intel Xeon E5-2683 v4 with 64 GB of DDR4 RAM.
-- **Storage.** I used the Sabrent adapter to install the 1 TB Patriot NVMe SSD in a PCIe slot.
-- **Graphics.** Each RTX 3060 has 12 GB of VRAM, for a total of 24 GB across the two cards.
+- **Storage.** I used a Sabrent adapter to install a 1 TB Patriot NVMe SSD in one of the PCIe slots.
+- **Graphics.** I installed the two RTX 3060s in PCIe slots 2 and 4. Each card has 12 GB of VRAM, for 24 GB across both cards.
 
 ## How I powered both GPUs
 
