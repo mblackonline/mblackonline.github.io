@@ -51,7 +51,7 @@ If you're shopping for a similar setup, check the part number on your distributi
 
 ### Why I upgraded to 825 W
 
-I upgraded to the 825 W Dell power supply for extra headroom with both GPUs. I’d also read a report from another T5810 owner that the 825 W unit puts the two connectors I use for GPU power on separate 12 V rails. [T5810 owner’s report](https://www.reddit.com/r/homelab/comments/11eug9v/comment/jah9nx7/)
+I upgraded to the 825 W Dell power supply for extra headroom with both GPUs. I’d also read a report from another T5810 owner that the 825 W unit puts the two connectors I use for GPU power on separate 12 V rails. [(T5810 owner’s report).](https://www.reddit.com/r/homelab/comments/11eug9v/comment/jah9nx7/)
 
 ## How I use it with VS Code
 
