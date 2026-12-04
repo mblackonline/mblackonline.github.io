@@ -155,7 +155,7 @@ Putting this build together gave me a way to use local AI in my own projects and
 
    Check how much VRAM each card is using and how warm it gets. Once your first model is working, you can use the same process to try another one or tune the context and GPU split.
 
-If you’ve tried a similar setup, I’d be interested to hear what’s worked for you. [Connect with me on LinkedIn](https://www.linkedin.com/in/matthewblack/).
+A couple of weeks in, I’m enjoying local AI in VS Code and still seeing what it can handle. If you’ve built something similar, I’d like to hear what you’re running and what’s worked well for you. [Connect with me on LinkedIn](https://www.linkedin.com/in/matthewblack/).
 
 **Disclaimer:** AI tools assisted with research and editing. I reviewed and revised the content, but errors or oversimplifications may remain. Verify important details against the linked references and official documentation.
 
