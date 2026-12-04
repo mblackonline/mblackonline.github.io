@@ -55,7 +55,7 @@ I upgraded to the 825 W Dell power supply for extra headroom with both GPUs. I�
 
 ## How I use it with VS Code
 
-I use Twinny in VS Code to chat with the models running on the Dell and work on code. [Twinny documentation](https://docs.twinny.dev/getting-started/introduction/)
+I’m learning how to deploy and optimize AI models locally. I’m also finding Twinny useful for software development and code analysis in VS Code, especially for projects I want to keep on my own machine and out of the public AI space. [Twinny documentation](https://docs.twinny.dev/getting-started/introduction/)
 
 ### Models and runtimes
 
