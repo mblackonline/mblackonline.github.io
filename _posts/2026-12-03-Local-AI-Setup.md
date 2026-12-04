@@ -50,7 +50,7 @@ If you're shopping for a similar setup, check the part number on your distributi
 
 ## How I use it with VS Code
 
-Once both cards were running, I wanted to use the Dell for software development and code analysis in VS Code. I’m still learning how to deploy and optimize AI models locally, and I’ve found Twinny useful for projects I want to keep on my own machine. [Twinny documentation](https://docs.twinny.dev/getting-started/introduction/)
+I use Twinny as my AI coding harness in VS Code, [(Twinny documentation).](https://docs.twinny.dev/getting-started/introduction/) It sends my requests to a model server running on the Dell, where I use llama.cpp, Strata, or PolyStrata depending on the model. I’ve also connected the Docker MCP Toolkit to Twinny, giving my local AI model access to additional tools and expanding what it can do.
 
 ### Why I use Remote SSH
 
