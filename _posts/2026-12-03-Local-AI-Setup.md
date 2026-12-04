@@ -136,8 +136,6 @@ Alongside temperature and memory use, I wanted to see how quickly each model cou
 
 These are the speeds I saw after the model finished reading the prompt. The runs used different prompts and context lengths.
 
-Putting this build together gave me a way to use local AI in my own projects and keep refining the setup as I try new models.
-
 ## Getting a similar setup running
 
 1. **Check that Ubuntu sees both cards.** After installing the NVIDIA driver, run this in a Bash terminal on the Ubuntu workstation.
