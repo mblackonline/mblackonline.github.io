@@ -44,8 +44,8 @@ My T5810 came with a 685 W power supply and a Dell M6NP2 power distribution boar
 
 I kept the original power distribution board and used two of its connectors to power the GPUs.
 
-- **`POWER_VGA1` (black, 8-pin).** I used one of the COMeap cable’s 6+2-pin plugs for the first RTX 3060.
-- **`POWER_CPU2` (white, 10-pin).** I used one of the MODDIY cable’s 8-pin plugs for the other RTX 3060. MODDIY lists this cable for the T7810. I used it on the M6NP2 board in my T5810.
+- **`POWER_VGA1` (black, 8-pin).** I used a [COMeap 6+2-pin cable](https://www.amazon.com/dp/B07HCYDK5K?lv) for the first RTX 3060.
+- **`POWER_CPU2` (white, 10-pin).** I used a [MODDIY 10-pin to dual 8-pin cable](https://www.moddiy.com/products/6783/10-Pin-to-Dual-8-GPU-PCIE-Power-Cable-for-Dell-Precision-T7810.html) for the other RTX 3060. MODDIY lists this cable for the Dell T7810, but it is working fine on the M6NP2 board in my Dell T5810.
 
 If you're shopping for a similar setup, check the part number on your distribution board and verify the cable wiring for that connector. The shape of the plug alone only tells you whether it fits.
 
