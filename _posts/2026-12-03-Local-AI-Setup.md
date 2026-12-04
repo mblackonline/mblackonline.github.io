@@ -12,7 +12,7 @@ image:
 ---
 
 
-I wanted to learn how to deploy and tune local AI models, then use them to help me write and review code for my projects. I’d held off because of hardware costs until I saw a YouTube video about putting two RTX 3060s in an older Dell Precision T5810. The build looked affordable enough to try, so I picked up the workstation on eBay.
+I wanted to learn how to deploy and tune local AI models, then use them to help me write and review code for my projects. I’d held off because of hardware costs until I saw [a YouTube video](https://www.youtube.com/watch?v=x7s6Mf4xF9A&t=30s) about putting two RTX 3060s in an older Dell Precision T5810. The build looked affordable enough to try, so I picked up the workstation on eBay.
 
 A couple of weeks in, I have both cards running and I'm using the Dell for local AI. Here’s what I bought and how I got it working.
 
