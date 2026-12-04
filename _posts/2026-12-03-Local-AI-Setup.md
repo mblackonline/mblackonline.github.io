@@ -66,7 +66,7 @@ From the Remote SSH terminal, I use separate launcher scripts to switch models w
 - **Strata.** Inkling 2 Mini.
 - **PolyStrata.** Inkling 2 Mini, Flint 40B, and Tiel Coder 35B.
 
-In Twinny, I add a chat provider using the address and port from the server’s startup message. I use the **OpenAI-compatible server** preset for Inkling on PolyStrata. Once the provider is saved, I select it whenever I start that model. [Twinny’s local provider documentation](https://docs.twinny.dev/providers/other-local-servers/)
+In Twinny, I add a chat provider using the address and port from the server’s startup message. For example, I use the **OpenAI-compatible server** preset for Inkling on PolyStrata. Once the provider is saved, I select it whenever I start that model. [Twinny’s local provider documentation](https://docs.twinny.dev/providers/other-local-servers/)
 
 ## Putting more work on the cooler card
 
