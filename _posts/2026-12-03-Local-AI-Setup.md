@@ -15,7 +15,7 @@ image:
 
 I was recently inspired to build a local AI setup after watching a YouTube video about putting two RTX 3060 graphics cards in an older Dell Precision workstation. It seemed like a relatively  affordable way to experiment with running AI models locally, so I started looking on eBay and found a Dell Precision T5810.
 
-I've been experimenting with it for a week now, and thought it might be useful to share what I bought, how I got both cards running, and what's worked well for me so far. If you're thinking about doing something similar, I hope this helps you out a bit.
+I've been experimenting with it for a couple of weeks now, and thought it might be useful to share what I bought, how I got both cards running, and what's worked well for me so far. If you're thinking about doing something similar, I hope this helps you out a bit.
 
 ## What I bought
 
