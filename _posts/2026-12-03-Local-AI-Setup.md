@@ -12,7 +12,9 @@ image:
 ---
 
 
-I was inspired to build a local AI setup after watching a YouTube video about putting two RTX 3060s in an older Dell Precision T5810. It looked like an affordable way to get started, so I picked up the workstation on eBay. A couple of weeks in, here’s what I bought, how I got both cards running, and what’s worked well so far. If you're thinking about doing something similar, I hope this helps you out a bit.
+I wanted to learn how to deploy and tune local AI models, then use them to help me write and review code for my projects. I’d held off because of hardware costs until I saw a YouTube video about putting two RTX 3060s in an older Dell Precision T5810. The build looked affordable enough to try, so I picked up the workstation on eBay.
+
+A couple of weeks in, I have both cards running and I'm using the Dell for local AI. Here’s what I bought and how I got it working.
 
 ## What I bought
 
@@ -50,7 +52,7 @@ If you're shopping for a similar setup, check the part number on your distributi
 
 ## How I use it with VS Code
 
-I use Twinny as my AI coding harness in VS Code, [(Twinny documentation).](https://docs.twinny.dev/getting-started/introduction/) It sends my requests to a model server running on the Dell, where I use llama.cpp, Strata, or PolyStrata depending on the model. I’ve also connected the Docker MCP Toolkit to Twinny, giving my local AI model access to additional tools and expanding what it can do.
+With both cards running, I could put the Dell to work on my software projects. I use Twinny as my AI coding harness in VS Code. It sends my requests to a model server running on the Dell, where I use llama.cpp, Strata, or PolyStrata depending on the model. I’ve also connected the Docker MCP Toolkit to Twinny, giving my local AI model access to additional tools and expanding what it can do. [Twinny documentation](https://docs.twinny.dev/getting-started/introduction/)
 
 ### Why I use Remote SSH
 
