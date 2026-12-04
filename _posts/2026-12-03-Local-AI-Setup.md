@@ -39,26 +39,18 @@ These were the best prices I found while shopping for this build, rounded to the
 
 My T5810 came with a 685 W power supply and a Dell M6NP2 power distribution board. The original graphics cable had two 6-pin plugs, and each RTX 3060 needed an 8-pin plug.
 
-I kept the original power distribution board and used two of its connectors to power the GPUs.
+I upgraded to the 825 W Dell power supply for extra headroom with both GPUs. I’d also read a report from another T5810 owner that the 825 W unit puts the two connectors I use for GPU power on separate 12 V rails. [T5810 owner’s report](https://www.reddit.com/r/homelab/comments/11eug9v/comment/jah9nx7/)
+
+I kept the original power distribution board and used a separate connector for each card.
 
 - **`POWER_VGA1` (black, 8-pin).** I used a [COMeap 6+2-pin cable](https://www.amazon.com/dp/B07HCYDK5K?lv) for the first RTX 3060.
 - **`POWER_CPU2` (white, 10-pin).** I used a [MODDIY 10-pin to dual 8-pin cable](https://www.moddiy.com/products/6783/10-Pin-to-Dual-8-GPU-PCIE-Power-Cable-for-Dell-Precision-T7810.html) for the other RTX 3060. MODDIY lists this cable for the Dell T7810, but it is working fine on the M6NP2 board in my Dell T5810.
 
 If you're shopping for a similar setup, check the part number on your distribution board and verify the cable wiring for that connector. The shape of the plug alone only tells you whether it fits.
 
-### Why I upgraded to 825 W
-
-I upgraded to the 825 W Dell power supply for extra headroom with both GPUs. I’d also read a report from another T5810 owner that the 825 W unit puts the two connectors I use for GPU power on separate 12 V rails [(T5810 owner’s report).](https://www.reddit.com/r/homelab/comments/11eug9v/comment/jah9nx7/)
-
 ## How I use it with VS Code
 
-I’m learning how to deploy and optimize AI models locally. I’m also finding Twinny useful for software development and code analysis in VS Code, especially for projects I want to keep on my own machine and out of the public AI space. [Twinny documentation](https://docs.twinny.dev/getting-started/introduction/)
-
-### Models and runtimes
-
-- **llama.cpp.** Arete 27B.
-- **Strata.** Inkling 2 Mini.
-- **PolyStrata.** Inkling 2 Mini, Flint 40B, and Tiel Coder 35B.
+Once both cards were running, I wanted to use the Dell for software development and code analysis in VS Code. I’m still learning how to deploy and optimize AI models locally, and I’ve found Twinny useful for projects I want to keep on my own machine. [Twinny documentation](https://docs.twinny.dev/getting-started/introduction/)
 
 ### Why I use Remote SSH
 
@@ -66,17 +58,19 @@ When I launched a model from a terminal on the Ubuntu desktop over RDP, I saw ab
 
 ### Starting a model and connecting Twinny
 
-I keep separate launcher scripts so I can switch models without entering their settings every time. Each script starts a local server on the Dell.
+From the Remote SSH terminal, I use separate launcher scripts to switch models without entering their settings every time. Each script starts a local server on the Dell. Here’s what I’ve been running.
+
+- **llama.cpp.** Arete 27B.
+- **Strata.** Inkling 2 Mini.
+- **PolyStrata.** Inkling 2 Mini, Flint 40B, and Tiel Coder 35B.
 
 In Twinny, I add a chat provider using the address and port from the server’s startup message. I use the **OpenAI-compatible server** preset for Inkling on PolyStrata. Once the provider is saved, I select it whenever I start that model. [Twinny’s local provider documentation](https://docs.twinny.dev/providers/other-local-servers/)
 
 ## Putting more work on the cooler card
 
-GPU 0 has less room for airflow and tends to run warmer. Here’s what I saw as I adjusted the setup.
+GPU 0 had less room for airflow and still tended to run warmer after I switched to Remote SSH.
 
-- **Before tuning.** I saw GPU temperatures around **92°C** before lowering the power limits or adjusting the GPU split.
-- **After lowering the power limits.** With llama.cpp and caps of **100 W on GPU 0** and **110 W on GPU 1**, the warmer card still averaged about **82°C under load**.
-- **With the current split.** I shifted more of the model work to the cooler GPU 1 and raised its cap to **120 W**. GPU 0 is still capped at **100 W** and typically runs around **75–78°C under load** now.
+Before tuning the cards, I saw temperatures around **92°C**. I capped GPU 0 at **100 W** and GPU 1 at **110 W**, and the warmer card still averaged about **82°C under load** in llama.cpp. So I shifted more of the model work to the cooler GPU 1 and raised its cap to **120 W**. GPU 0 is still capped at **100 W** and typically runs around **75–78°C under load** now.
 
 ### Setting the GPU power limits
 
@@ -129,7 +123,7 @@ Watching the available VRAM helped me see how much room I had to increase the co
 
 ## How fast the models ran
 
-Here’s how fast the models generated tokens on my two RTX 3060s, based on the runs I saved.
+Alongside temperature and memory use, I wanted to see how quickly each model could generate a reply. Here’s what I saw on my two RTX 3060s in the runs I saved.
 
 | Model | Runtime | Approx. generation speed (tokens/sec) |
 | --- | --- | ---: |
@@ -139,6 +133,8 @@ Here’s how fast the models generated tokens on my two RTX 3060s, based on the 
 | Tiel Coder 35B-A3B | PolyStrata | 130 |
 
 These are the speeds I saw after the model finished reading the prompt. The runs used different prompts and context lengths.
+
+Putting this build together gave me a way to use local AI in my own projects and keep refining the setup as I try new models.
 
 ## Getting a similar setup running
 
@@ -159,7 +155,7 @@ These are the speeds I saw after the model finished reading the prompt. The runs
 
    Check how much VRAM each card is using and how warm it gets. Once your first model is working, you can use the same process to try another one or tune the context and GPU split.
 
- Putting this build together gave me a way to use local AI in my own projects and keep refining the setup as I try new models. If you’ve tried a similar setup, I’d be interested to hear what’s worked for you. [Connect with me on LinkedIn](https://www.linkedin.com/in/matthewblack/).
+If you’ve tried a similar setup, I’d be interested to hear what’s worked for you. [Connect with me on LinkedIn](https://www.linkedin.com/in/matthewblack/).
 
 **Disclaimer:** AI tools assisted with research and editing. I reviewed and revised the content, but errors or oversimplifications may remain. Verify important details against the linked references and official documentation.
 
