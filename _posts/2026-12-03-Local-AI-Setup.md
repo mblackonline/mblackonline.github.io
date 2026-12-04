@@ -2,9 +2,9 @@
 layout: post
 title: "How I Set Up Local AI on a Dell T5810 with Two RTX 3060s"
 date: 2026-12-03 20:50:00 -0500
-categories: guide local-ai ai
+categories: [AI, "Local AI"]
 pin: false
-tags: homelab linux ubuntu dell-t5810 rtx-3060 vscode twinny
+tags: [ai, "local ai", guide, homelab, linux, ubuntu, dell-t5810, rtx-3060, vscode, twinny]
 image:
   path: /assets/img/posts/psu-board.jpg
   alt: Power distribution board inside a Dell Precision T5810
