@@ -162,7 +162,7 @@ These are the speeds I saw after the model finished reading the prompt. The runs
 
    Check how much VRAM each card is using and how warm it gets. Once your first model is working, you can use the same process to try another one or tune the context and GPU split.
 
-I’m still experimenting, but this old Dell has turned into a workstation I can use for development. If you’ve tried a similar setup, I’d be interested to hear what’s worked for you. [Connect with me on LinkedIn](https://www.linkedin.com/in/matthewblack/).
+ Putting this build together gave me a way to use local AI in my own projects and keep refining the setup as I try new models. If you’ve tried a similar setup, I’d be interested to hear what’s worked for you. [Connect with me on LinkedIn](https://www.linkedin.com/in/matthewblack/).
 
 **Disclaimer:** AI tools assisted with research and editing. I reviewed and revised the content, but errors or oversimplifications may remain. Verify important details against the linked references and official documentation.
 
