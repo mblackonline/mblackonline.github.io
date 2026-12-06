@@ -4,7 +4,7 @@ title: "How I Set Up Local AI on a Dell T5810 with Two RTX 3060s"
 date: 2026-12-03 20:50:00 -0500
 categories: [AI, "Local AI"]
 pin: false
-tags: [ai, "local ai", guide, homelab, linux, ubuntu, dell-t5810, rtx-3060, vscode, twinny]
+tags: [ai, "local ai", guide, homelab, linux, ubuntu, dell-t5810, rtx-3060, vscode, twinny, opencode]
 image:
   path: /assets/img/posts/psu-board.jpg
   alt: Power distribution board inside a Dell Precision T5810
@@ -52,37 +52,43 @@ If you're shopping for a similar setup, check the part number on your distributi
 
 ## How I use it with VS Code
 
-With both cards running, I could put the Dell to work on my software projects. I use Twinny as my AI coding harness in VS Code. It sends my requests to a model server running on the Dell, where I use llama.cpp, Strata, or PolyStrata depending on the model. I’ve also connected the Docker MCP Toolkit to Twinny, giving my local AI model access to additional tools and expanding what it can do. [Twinny documentation](https://docs.twinny.dev/getting-started/introduction/)
+I use VS Code Remote SSH from my Windows laptop. I started with Twinny and now use OpenCode for most of my coding and analysis. The Dell runs the models through llama.cpp, Strata, or PolyStrata. [VS Code Remote SSH documentation](https://code.visualstudio.com/docs/remote/ssh)
 
 ### Why I use Remote SSH
 
-When I launched a model from a terminal on the Ubuntu desktop over RDP, I saw about **45 W of extra power draw** on the warmer RTX 3060. I switched to VS Code Remote SSH so I could start the models from VS Code’s terminal and avoid that extra GPU load. [VS Code Remote SSH documentation](https://code.visualstudio.com/docs/remote/ssh)
+When I launched a model from a terminal on the Ubuntu desktop over RDP, I saw about **45 W of extra power draw** on the warmer RTX 3060. I switched to VS Code Remote SSH so I could start the models from VS Code’s terminal and avoid that extra GPU load.
 
-### Starting a model and connecting Twinny
+### Starting a model on the Dell
 
 From the Remote SSH terminal, I use separate launcher scripts to switch models without entering their settings every time. Each script starts a local server on the Dell. Here’s what I’ve been running.
 
 - **llama.cpp.** Arete 27B.
 - **Strata.** Inkling 2 Mini.
-- **PolyStrata.** Inkling 2 Mini, Flint 40B, and Tiel Coder 35B.
+- **PolyStrata.** Inkling 2 Mini, Flint 40B, Tiel Coder 35B, and Qwen4 35B-A3B.
 
-In Twinny, I add a chat provider using the address and port from the server’s startup message. For example, I use the **OpenAI-compatible server** preset for Inkling on PolyStrata. Once the provider is saved, I select it whenever I start that model. [Twinny’s local provider documentation](https://docs.twinny.dev/providers/other-local-servers/)
+In Twinny, I used the **llama.cpp** chat provider preset and entered the model name and the address and port from the launcher. [Twinny’s llama.cpp provider guide](https://docs.twinny.dev/providers/llama-cpp/)
 
-## Putting more work on the cooler card
+### Connecting OpenCode to my local models
 
-GPU 0 had less room for airflow and still tended to run warmer after I switched to Remote SSH.
+I start the model server on Ubuntu, then run `opencode` in my project’s Remote SSH terminal. I configured Inkling 2 Mini at `http://127.0.0.1:18085/v1` and Qwen4 as a second option in the model picker. [OpenCode local provider setup](https://opencode.ai/docs/providers/)
 
-Before tuning the cards, I saw temperatures around **92°C**. I capped GPU 0 at **100 W** and GPU 1 at **110 W**, and the warmer card still averaged about **82°C under load** in llama.cpp. So I shifted more of the model work to the cooler GPU 1 and raised its cap to **120 W**. GPU 0 is still capped at **100 W** and typically runs around **75–78°C under load** now.
+For screenshots or files on my laptop, I run `opencode pair` on Ubuntu and open the web interface through VS Code’s port forwarding. I can drop files into the browser prompt. I also use Docker MCP for Context7, Wikipedia, and DuckDuckGo. [OpenCode over SSH](https://opencode.ai/docs/cli/web/#over-ssh) · [OpenCode MCP setup](https://opencode.ai/docs/mcp-servers/)
+
+## Managing GPU temperatures
+
+I switched from Remote Desktop to VS Code Remote SSH to reduce GPU load. GPU 0 still ran warmer because it had less room for airflow, and I saw it reach about **92°C** before tuning the cards.
 
 ### Setting the GPU power limits
 
-In a Bash terminal on the Ubuntu workstation, run this to check which index and UUID belong to each card.
+I started with **100 W on GPU 0** and **110 W on GPU 1**. GPU 0 still averaged about **82°C** under load in llama.cpp. After I shifted more of the work to GPU 1 and raised its limit to **120 W**, GPU 0 typically ran at **75–78°C** in my tuned llama.cpp runs.
+
+On Ubuntu, I used `nvidia-smi` to identify both cards before setting their limits.
 
 ```bash
 nvidia-smi --query-gpu=index,uuid,pci.bus_id,power.limit --format=csv
 ```
 
-Check your own card order first, then run the power-limit commands in the same Ubuntu Bash terminal. These are the indexes and limits for my two cards.
+Once you’ve checked the GPU indexes on your machine, you can set and verify the limits. These are the commands I used for my two cards.
 
 ```bash
 sudo nvidia-smi -i 0 -pl 100
@@ -90,7 +96,7 @@ sudo nvidia-smi -i 1 -pl 120
 nvidia-smi --query-gpu=index,power.limit --format=csv
 ```
 
-To apply the limits at boot, my systemd service identifies the cards by UUID instead of GPU index. [NVIDIA’s `nvidia-smi` documentation](https://docs.nvidia.com/deploy/nvidia-smi/index.html)
+My systemd service uses the cards’ UUIDs to reapply the limits at boot. [NVIDIA’s `nvidia-smi` documentation](https://docs.nvidia.com/deploy/nvidia-smi/index.html)
 
 ### How I split the work
 
@@ -123,6 +129,16 @@ I watched both cards in `nvidia-smi` during an Arete test with about **89,000 in
 
 Watching the available VRAM helped me see how much room I had to increase the context window.
 
+### Testing a lower temperature target with OpenCode
+
+I later saw GPU 0 reach **85°C** while running Qwen4 through OpenCode. The card was already at its lowest supported power limit of **100 W**, so I lowered its temperature target from **83°C to 78°C**. I’m testing whether that helps it run cooler under load.
+
+```bash
+sudo nvidia-smi -i 00000000:03:00.0 -gtt 78
+```
+
+Use your own card’s PCI bus ID from the earlier `nvidia-smi` output. Check its supported temperature range with `nvidia-smi -q -d SUPPORTED_GPU_TARGET_TEMP`.
+
 ## How fast the models ran
 
 Alongside temperature and memory use, I wanted to see how quickly each model could generate a reply. Here’s what I saw on my two RTX 3060s in the runs I saved.
@@ -133,6 +149,7 @@ Alongside temperature and memory use, I wanted to see how quickly each model cou
 | Inkling 2 Mini | PolyStrata | 44 |
 | Flint 40B-A2.5B | PolyStrata | 77 |
 | Tiel Coder 35B-A3B | PolyStrata | 130 |
+| Qwen4 35B-A3B | PolyStrata | 74 |
 
 These are the speeds I saw after the model finished reading the prompt. The runs used different prompts and context lengths.
 
@@ -146,7 +163,7 @@ These are the speeds I saw after the model finished reading the prompt. The runs
 
    Confirm that both GPUs are listed.
 2. **Pick one model and start its server.** Use an engine that supports the model you want to run. Start with a modest context window and confirm the model loads across both cards. [llama.cpp server guide](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) · [Strata](https://github.com/Niko1221/Strata) · [PolyStrata](https://github.com/simplexai-labs/PolyStrata)
-3. **Connect Twinny.** Open your project in the VS Code Remote SSH window. In Twinny, add a chat provider using the model server’s address and the configured model name. Send a short message to confirm you get a reply. [Twinny provider guide](https://docs.twinny.dev/providers/overview/)
+3. **Connect your coding assistant.** Open your project in the VS Code Remote SSH window. Add the model server’s address and model ID in OpenCode or Twinny, then send a short message to confirm you get a reply. [OpenCode provider configuration](https://opencode.ai/docs/providers/) · [Twinny provider guide](https://docs.twinny.dev/providers/overview/)
 4. **Try a longer prompt while watching both cards.** Run this in a second Bash terminal on the Ubuntu workstation while the model is working.
 
    ```bash
