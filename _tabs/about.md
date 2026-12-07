@@ -9,11 +9,13 @@ order: 4
 
 ## About
 
-Hello, I'm Matt Black, a technology professional who graduated with a Bachelor of Science in Cloud Computing from Western Governors University in May 2024. After a career in healthcare, I've transitioned into the tech industry, and I'm excited to share my journey with you.
+Hello, I'm Matt Black, a technology professional in Tennessee. I graduated in May 2024 with a Bachelor of Science in Cloud Computing from Western Governors University, and today I support transit organizations as an IT Technician at the Chattanooga Area Regional Transportation Authority (CARTA).
 
-I currently work as a Helpdesk Support Specialist at Rhea Medical Center, providing technical support and leveraging my skills in hardware, software, and networking.
+My work spans systems administration, endpoint management, infrastructure support, and automation across Windows, Linux, and cloud technologies, with Microsoft 365, Azure, and AWS. I hold a range of certifications — CompTIA A+, Network+, Security+, Project+, Cloud+, IT Operations Specialist, and Secure Cloud Professional; AWS Certified Cloud Practitioner; Microsoft Certified Azure Fundamentals; LPI Linux Essentials; and ITIL Foundation.
 
-I also volunteer with [CD Tech Chattanooga](https://www.linkedin.com/company/cd-tech-chattanooga/), helping to co-lead the group and empower individuals from non-traditional backgrounds to enter the tech industry through project building, learning, and networking. Previously, I served as a Digital Coach with the [Community Tech Network (CTN)](https://communitytechnetwork.org/), promoting digital literacy and helping individuals navigate the digital world.
+At home, I run a Dell workstation with two RTX 3060s for local AI and virtualization — Proxmox, Docker, and assorted Windows Server, macOS, Linux, and OPNSense environments.
+
+I've also formerly volunteered with CD Tech Chattanooga, Chattanooga Digital Utility, and the Community Tech Network (CTN). Those experiences helped me stay connected to the community and reinforce my passion for community tech.
 
 This site is a space for learning and giving back to the community. I'll share insights from my projects, reflections on my experiences in the tech world, and updates on the latest technologies.
 
@@ -28,7 +30,4 @@ Join me on this journey, and let's learn and grow together in the tech field! Yo
 - [Connect with me on LinkedIn](https://www.linkedin.com/in/matthewblack/)
 - [My Resume](https://drive.google.com/file/d/1yr07fAL2Z9X9E_Mh0gvwEbT5AhTrcJbr/view?usp=sharing)
 - [Collaborate on GitHub](https://github.com/mblackonline)
-- [CD Tech Chattanooga](https://www.linkedin.com/company/cd-tech-chattanooga/)
-- [Community Tech Network (CTN)](https://communitytechnetwork.org/)
 - [Chattanooga Technology Council (ChaTech)](https://www.chatech.org/)
-- [Western Governors University (WGU)](https://www.wgu.edu/online-it-degrees/cloud-computing-bachelors-program.html)
