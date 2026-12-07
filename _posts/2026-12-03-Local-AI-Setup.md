@@ -76,13 +76,11 @@ For screenshots or files on my laptop, I run `opencode pair` on Ubuntu and open 
 
 ### How skills help OpenCode work better
 
-Skills are reusable instruction sets for OpenCode that shape how the assistant approaches a task. I’ve installed three global skills in `~/.config/opencode/skills/` — **grill-with-docs**, **grilling**, and **domain-modeling** — and verified that all three attach and work with both of my local models, Inkling 2 Mini and Qwen4 35B A3B.
+Skills are reusable instruction sets for OpenCode that shape how the assistant approaches a task. I’ve installed three global skills in `~/.config/opencode/skills/` — **grill-with-docs**, **grilling**, and **domain-modeling** — and verified that all three attach and work with both of my local models, Inkling 2 Mini and Qwen4 35B A3B. These skills are inspired by [Matt Pocock’s skills repo](https://github.com/mattpocock/skills), which is released under the MIT license.
 
-In practice, the skills make the local AI noticeably better at the planning-heavy stages of a project — questioning my assumptions and requirements until they’re clear, modeling the domain before any code gets written, and following each repo’s own documentation conventions instead of winging it. They also carry the instructions with me between projects, so the agent doesn’t start every chat cold. Everything still runs over the same VS Code Remote SSH setup and the same local model servers, so adding skills takes no changes to the Dell.
+In practice, the skills make the local AI noticeably better at the planning-heavy stages of a project — questioning my assumptions and requirements until they’re clear, modeling the domain before any code gets written, and following each repo’s own documentation conventions instead of winging it. They also carry the instructions with me between projects, so the agent doesn’t start every chat cold. 
 
 They pair naturally with the MCP tools I use for documentation and search — Context7, Wikipedia, and DuckDuckGo — so the agent can follow a structured workflow and pull in reference material as it needs it.
-
-These skills come from [Matt Pocock’s skills repo](https://github.com/mattpocock/skills), which is released under the MIT license.
 
 ## Managing GPU temperatures
 
