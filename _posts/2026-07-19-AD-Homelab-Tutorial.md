@@ -25,7 +25,7 @@ My hope is that this guide gives anyone working to grow their tech skills a soli
 ## Links
 
 - [Connect with me on LinkedIn](https://www.linkedin.com/in/matthewblack/)
-- [My Resume](https://drive.google.com/file/d/1yr07fAL2Z9X9E_Mh0gvwEbT5AhTrcJbr/view?usp=sharing)
+- [My Resume](https://drive.google.com/file/d/1YPPYCUm0hFeba7iK-gItyUEepfMsHPkU/view?usp=sharing)
 - [Collaborate on GitHub](https://github.com/mblackonline)
 - [CD Tech Chattanooga](https://www.linkedin.com/company/cd-tech-chattanooga/)
 - [Community Tech Network (CTN)](https://communitytechnetwork.org/)
